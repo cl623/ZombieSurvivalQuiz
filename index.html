@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Zombie Survival Quiz</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app" class="app">
+    <section id="screen-start" class="screen screen--active">
+      <h1 class="title">Zombie Survival Quiz</h1>
+      <p class="tagline">Find out how long you'd last — and who you'd become.</p>
+      <button type="button" id="btn-start" class="btn btn--primary">Start</button>
+    </section>
+
+    <section id="screen-quiz" class="screen" hidden>
+      <header class="quiz-header">
+        <span id="phase-name" class="phase-name"></span>
+        <span id="progress" class="progress"></span>
+      </header>
+      <div class="question">
+        <h2 id="question-text" class="question-text"></h2>
+        <ul id="options" class="options" role="list"></ul>
+        <p id="choice-feedback" class="choice-feedback" aria-live="polite" hidden></p>
+      </div>
+    </section>
+
+    <section id="screen-results" class="screen" hidden>
+      <h1 class="title">Your Results</h1>
+      <div id="longevity" class="longevity"></div>
+      <div id="personality" class="personality"></div>
+      <button type="button" id="btn-restart" class="btn btn--secondary">Take Again</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+/* Zombie Survival Quiz — mobile-first */
+
+:root {
+  --bg: #0f0f0f;
+  --surface: #1a1a1a;
+  --text: #e8e8e8;
+  --muted: #888;
+  --accent: #c44;
+  --accent-hover: #e55;
+  --border: #333;
+  --touch-min: 44px;
+  --max-width: 36rem;
+  --space: 1.25rem;
+  --radius: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--space);
+  padding-bottom: calc(var(--space) + env(safe-area-inset-bottom));
+  padding-left: calc(var(--space) + env(safe-area-inset-left));
+  padding-right: calc(var(--space) + env(safe-area-inset-right));
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* Screens */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+}
+
+.screen:not(.screen--active) {
+  display: none;
+}
+
+.screen[hidden] {
+  display: none !important;
+}
+
+.screen--active {
+  display: flex;
+}
+
+/* Start screen */
+.title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+.tagline {
+  color: var(--muted);
+  margin: 0 0 var(--space);
+  font-size: 1rem;
+}
+
+/* Buttons */
+.btn {
+  min-height: var(--touch-min);
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background: var(--accent-hover);
+}
+
+.btn--secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  margin-top: var(--space);
+}
+
+.btn--secondary:hover,
+.btn--secondary:focus-visible {
+  background: var(--border);
+}
+
+/* Quiz screen */
+.quiz-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.phase-name {
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.progress {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.question {
+  width: 100%;
+  text-align: left;
+}
+
+.question-text {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0 0 var(--space);
+  line-height: 1.4;
+}
+
+.options {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.options li {
+  margin-bottom: 0.75rem;
+}
+
+.option-btn {
+  display: block;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 1rem var(--space);
+  text-align: left;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.option-btn:hover,
+.option-btn:focus-visible {
+  border-color: var(--accent);
+  background: rgba(196, 68, 68, 0.08);
+}
+
+.choice-feedback {
+  margin: 1rem 0 0;
+  padding: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  font-style: italic;
+  min-height: 2.5rem;
+}
+
+.choice-feedback[hidden] {
+  display: none;
+}
+
+/* Results screen */
+.longevity {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: var(--space);
+}
+
+.personality {
+  width: 100%;
+  max-width: 20rem;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space);
+}
+
+.personality-sentence {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.personality-sentence strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Slightly larger touch targets and text on larger screens */
+@media (min-width: 480px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .question-text {
+    font-size: 1.25rem;
+  }
+
+  .option-btn {
+    padding: 1.25rem var(--space);
+  }
+}

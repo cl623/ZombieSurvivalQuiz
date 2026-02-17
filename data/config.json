@@ -1,0 +1,52 @@
+{
+  "phases": [
+    { "id": "outbreak", "name": "The Outbreak (0–24h)", "order": 1 },
+    { "id": "trek", "name": "The Trek (Week 1)", "order": 2 },
+    { "id": "long_haul", "name": "The Long Haul (Month 1+)", "order": 3 }
+  ],
+  "personalityDimensions": {
+    "A": ["hoarder", "runner", "bunkerer", "hider"],
+    "B": ["lone_wolf", "team_player", "follower", "back_stabber"],
+    "C": ["medic", "fighter", "looter", "strategist"]
+  },
+  "hiddenStats": ["morale", "risk", "practicality"],
+  "longevityBands": [
+    { "id": "darwin", "display": "0 days", "minScore": null, "maxScore": null },
+    { "id": "short", "display": "7 Days", "minScore": 0, "maxScore": 25 },
+    { "id": "medium", "display": "Weeks to a few months", "minScore": 26, "maxScore": 50 },
+    { "id": "long", "display": "1–2 Years", "minScore": 51, "maxScore": 75 },
+    { "id": "indefinite", "display": "Indefinite", "minScore": 76, "maxScore": 100 }
+  ],
+  "simpleLongevityBands": [
+    { "id": "short", "display": "Short", "minScore": 0, "maxScore": 33 },
+    { "id": "medium", "display": "Medium", "minScore": 34, "maxScore": 66 },
+    { "id": "long", "display": "Long", "minScore": 67, "maxScore": 100 }
+  ],
+  "initialStats": {
+    "morale": 50,
+    "risk": 0,
+    "practicality": 50
+  },
+  "branches": {
+    "outbreak_stay_home": {
+      "questionIds": [ "outbreak_02_b1", "outbreak_02_b2" ],
+      "rejoin": "next",
+      "name": "Staying put"
+    },
+    "outbreak_store_chaos": {
+      "questionIds": [ "outbreak_01_b1", "outbreak_01_b2" ],
+      "rejoin": "next",
+      "name": "At the store"
+    },
+    "trek_bunker_night": {
+      "questionIds": [ "trek_03_b1", "trek_03_b2" ],
+      "rejoin": "next",
+      "name": "Night at the car"
+    },
+    "long_haul_share_ration": {
+      "questionIds": [ "long_haul_01_b1", "long_haul_01_b2" ],
+      "rejoin": "next",
+      "name": "After sharing"
+    }
+  }
+}

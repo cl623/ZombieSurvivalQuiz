@@ -1,0 +1,589 @@
+[
+  {
+    "id": "outbreak_01",
+    "phase": "outbreak",
+    "text": "The sirens are blaring. Do you head to the crowded grocery store for last-minute water, or grab what's in your pantry and leave the city immediately?",
+    "options": [
+      {
+        "id": "store",
+        "label": "Head to the crowded grocery store for last-minute supplies.",
+        "effects": { "hoarder": 2, "looter": 1, "runner": -1, "risk": 2, "practicality": -1 },
+        "branchId": "outbreak_store_chaos"
+      },
+      {
+        "id": "leave",
+        "label": "Grab what's in your pantry and leave the city immediately.",
+        "effects": { "runner": 2, "practicality": 1, "risk": -1 },
+        "feedback": "You're on the road before the crowd gets worse."
+      }
+    ]
+  },
+  {
+    "id": "outbreak_02",
+    "phase": "outbreak",
+    "text": "Your neighbor is banging on the door, begging to be let in. What do you do?",
+    "options": [
+      {
+        "id": "let_in",
+        "label": "Let them in and figure out the next step together.",
+        "effects": { "team_player": 2, "morale": 1, "risk": 1 },
+        "feedback": "They look relieved. You're not alone anymore.",
+        "addToGroup": true
+      },
+      {
+        "id": "leave_quiet",
+        "label": "Leave through the back without answering.",
+        "effects": { "lone_wolf": 2, "runner": 1, "practicality": 1 }
+      },
+      {
+        "id": "barricade",
+        "label": "Barricade the door and wait for things to calm down.",
+        "effects": { "bunkerer": 2, "hider": 1, "risk": -1 },
+        "branchId": "outbreak_stay_home"
+      }
+    ]
+  },
+  {
+    "id": "outbreak_03",
+    "phase": "outbreak",
+    "text": "You have 10 minutes before you have to leave. You can only grab one thing. What do you take?",
+    "options": [
+      {
+        "id": "flashlight",
+        "label": "A heavy-duty flashlight and extra batteries.",
+        "effects": { "strategist": 2, "practicality": 1 }
+      },
+      {
+        "id": "first_aid",
+        "label": "The first-aid kit from the bathroom.",
+        "effects": { "medic": 2, "practicality": 1 }
+      },
+      {
+        "id": "canned",
+        "label": "As many canned goods as you can carry.",
+        "effects": { "hoarder": 2, "looter": 1 }
+      }
+    ]
+  },
+  {
+    "id": "trek_01",
+    "phase": "trek",
+    "text": "Your vehicle has run out of fuel. You can only carry one bag. What do you pack?",
+    "options": [
+      {
+        "id": "ammo",
+        "label": "The extra ammunition.",
+        "effects": { "fighter": 2, "risk": 1 }
+      },
+      {
+        "id": "first_aid",
+        "label": "The first-aid kit.",
+        "effects": { "medic": 2, "practicality": 1 }
+      },
+      {
+        "id": "rice",
+        "label": "The 10lb bag of rice.",
+        "effects": { "hoarder": 2, "practicality": 1 }
+      }
+    ]
+  },
+  {
+    "id": "trek_02",
+    "phase": "trek",
+    "text": "You're on foot with only what you could carry when you left. You hear a strange noise in the woods — and movement. You're outnumbered. What do you do?",
+    "options": [
+      {
+        "id": "investigate",
+        "label": "Investigate with your weapon ready.",
+        "effects": { "fighter": 2, "risk": 2, "practicality": -2 }
+      },
+      {
+        "id": "hide",
+        "label": "Find cover and stay quiet until it passes.",
+        "effects": { "hider": 2, "risk": -1, "practicality": 1 },
+        "feedback": "Whatever it was moves on. You breathe again."
+      },
+      {
+        "id": "leave_area",
+        "label": "Leave the area and take a different route.",
+        "effects": { "runner": 2, "practicality": 1 }
+      }
+    ]
+  },
+  {
+    "id": "trek_03",
+    "phase": "trek",
+    "text": "You find an abandoned car with fuel still in the tank. What's your move?",
+    "options": [
+      {
+        "id": "siphon_go",
+        "label": "Siphon the fuel and get back on the road.",
+        "effects": { "runner": 2, "practicality": 1 }
+      },
+      {
+        "id": "camp_nearby",
+        "label": "Set up camp nearby and use the car as shelter for the night.",
+        "effects": { "bunkerer": 2, "risk": 0 },
+        "branchId": "trek_bunker_night"
+      },
+      {
+        "id": "search_car",
+        "label": "Search the car and surrounding area for supplies first.",
+        "effects": { "looter": 2, "hoarder": 1 }
+      }
+    ]
+  },
+  {
+    "id": "long_haul_01",
+    "phase": "long_haul",
+    "text": "A stranger approaches your camp claiming they have information but no food. What do you do?",
+    "textSolo": "A stranger approaches you claiming they have information but no food. What do you do?",
+    "options": [
+      {
+        "id": "share",
+        "label": "Share your limited rations and hear them out.",
+        "effects": { "team_player": 2, "morale": 1, "risk": -1 },
+        "branchId": "long_haul_share_ration",
+        "addToGroup": true
+      },
+      {
+        "id": "turn_away",
+        "label": "Turn them away at gunpoint.",
+        "effects": { "lone_wolf": 2, "morale": -1 },
+        "feedback": "They back away. You keep your rations, but the camp feels heavier."
+      }
+    ]
+  },
+  {
+    "id": "long_haul_02",
+    "phase": "long_haul",
+    "text": "Your group disagrees on where to go next. How do you decide?",
+    "options": [
+      {
+        "id": "vote",
+        "label": "Put it to a vote and go with the majority.",
+        "effects": { "team_player": 2, "follower": 1, "morale": 1 }
+      },
+      {
+        "id": "take_charge",
+        "label": "Take charge and make the call yourself.",
+        "effects": { "strategist": 2, "morale": 0 }
+      },
+      {
+        "id": "follow_experienced",
+        "label": "Follow whatever the most experienced person says.",
+        "effects": { "follower": 2 }
+      }
+    ],
+    "textSolo": "You've been moving on instinct for a while. Do you stick to your current direction or stop to plan the next leg?",
+    "optionsSolo": [
+      {
+        "id": "keep_moving",
+        "label": "Keep moving the way you've been going.",
+        "effects": { "runner": 2, "follower": 1 }
+      },
+      {
+        "id": "stop_plan",
+        "label": "Stop and plan the next stretch properly.",
+        "effects": { "strategist": 2, "practicality": 1 }
+      },
+      {
+        "id": "trust_gut",
+        "label": "Trust your gut and pick a direction.",
+        "effects": { "runner": 1, "lone_wolf": 1 }
+      }
+    ]
+  },
+  {
+    "id": "long_haul_03",
+    "phase": "long_haul",
+    "text": "Someone in the group is badly injured and needs medicine. You have one dose. What do you do?",
+    "options": [
+      {
+        "id": "give_medicine",
+        "label": "Use it on them.",
+        "effects": { "medic": 2, "team_player": 1, "morale": 1 }
+      },
+      {
+        "id": "save_self",
+        "label": "Save it for yourself in case you need it.",
+        "effects": { "lone_wolf": 2, "back_stabber": 1, "morale": -1, "practicality": 1 },
+        "feedback": "You stash the dose. Nobody meets your eye."
+      },
+      {
+        "id": "trade",
+        "label": "Trade it to another survivor for extra food.",
+        "effects": { "strategist": 1, "back_stabber": 1, "practicality": 0 }
+      }
+    ],
+    "textSolo": "You're hurt and running low. You have one dose of medicine left. What do you do?",
+    "optionsSolo": [
+      {
+        "id": "use_now",
+        "label": "Use it now. You need to stay on your feet.",
+        "effects": { "medic": 1, "practicality": 1 }
+      },
+      {
+        "id": "save_emergency",
+        "label": "Save it for a real emergency.",
+        "effects": { "lone_wolf": 2, "strategist": 1 }
+      },
+      {
+        "id": "trade_later",
+        "label": "Hold onto it. Maybe you can trade it if you find someone.",
+        "effects": { "strategist": 2, "practicality": 0 }
+      }
+    ]
+  },
+  {
+    "id": "outbreak_04",
+    "phase": "outbreak",
+    "text": "The power just went out. It's getting dark and you're not leaving until dawn. How do you spend the next few hours?",
+    "options": [
+      {
+        "id": "board_up",
+        "label": "Board up the windows and stay put.",
+        "effects": { "bunkerer": 2, "practicality": 1 },
+        "feedback": "The house feels a little safer. For now."
+      },
+      {
+        "id": "basement_hide",
+        "label": "Find a hiding spot in the basement and stay silent.",
+        "effects": { "hider": 2, "risk": -1 },
+        "feedback": "You wait in the dark. Nothing finds you."
+      },
+      {
+        "id": "loot_neighbor",
+        "label": "Use the last of the daylight to grab more supplies from next door.",
+        "effects": { "looter": 2, "hoarder": 1, "risk": 1 }
+      }
+    ]
+  },
+  {
+    "id": "trek_04",
+    "phase": "trek",
+    "text": "One infected has spotted your camp. The group is split: some want to fight, some want to move. What do you do?",
+    "options": [
+      {
+        "id": "take_it_down",
+        "label": "Take it down before it draws more.",
+        "effects": { "fighter": 2, "risk": 1, "practicality": 1 },
+        "feedback": "Quick and quiet. The camp stays secure."
+      },
+      {
+        "id": "pack_and_move",
+        "label": "Pack up and move now — no time to fight.",
+        "effects": { "runner": 2, "practicality": 1 }
+      },
+      {
+        "id": "follow_leader",
+        "label": "Go with whatever the group leader decides.",
+        "effects": { "follower": 2 }
+      }
+    ],
+    "textSolo": "One infected has spotted you. What do you do?",
+    "optionsSolo": [
+      {
+        "id": "take_it_down",
+        "label": "Take it down before it draws more.",
+        "effects": { "fighter": 2, "risk": 1, "practicality": 1 },
+        "feedback": "Quick and quiet. You're clear."
+      },
+      {
+        "id": "pack_and_move",
+        "label": "Grab your gear and move now — no time to fight.",
+        "effects": { "runner": 2, "practicality": 1 }
+      },
+      {
+        "id": "find_hide",
+        "label": "Find cover and stay quiet until it passes.",
+        "effects": { "hider": 2, "risk": -1 }
+      }
+    ]
+  },
+  {
+    "id": "trek_05",
+    "phase": "trek",
+    "text": "You've found a building that could be a safe house. Do you clear it, watch first, or move on?",
+    "options": [
+      {
+        "id": "clear_rooms",
+        "label": "Clear it room by room.",
+        "effects": { "fighter": 1, "looter": 2, "risk": 1 }
+      },
+      {
+        "id": "watch_first",
+        "label": "Watch from a distance for a while before going in.",
+        "effects": { "strategist": 2, "hider": 1, "practicality": 1 }
+      },
+      {
+        "id": "move_on",
+        "label": "Too exposed here — move on.",
+        "effects": { "runner": 2, "risk": -1 }
+      }
+    ]
+  },
+  {
+    "id": "long_haul_04",
+    "phase": "long_haul",
+    "text": "Supplies are running low. Another survivor has a full pack but is injured and slow. What do you do?",
+    "options": [
+      {
+        "id": "help_share",
+        "label": "Help them to camp and share the load.",
+        "effects": { "team_player": 2, "medic": 1, "morale": 1 }
+      },
+      {
+        "id": "take_what_need",
+        "label": "Take what you need and leave them enough to survive.",
+        "effects": { "back_stabber": 2, "lone_wolf": 1, "practicality": 1, "morale": -1 },
+        "feedback": "Your pack is heavier. Theirs is not."
+      },
+      {
+        "id": "follow_rule",
+        "label": "Follow the group's rule: we don't take from our own.",
+        "effects": { "follower": 2, "morale": 0 }
+      }
+    ],
+    "textSolo": "Supplies are running low. Another survivor has a full pack but is injured and slow. What do you do?",
+    "optionsSolo": [
+      {
+        "id": "offer_together",
+        "label": "Share some supplies and offer to travel together.",
+        "effects": { "team_player": 2, "medic": 1, "morale": 1 }
+      },
+      {
+        "id": "take_what_need",
+        "label": "Take what you need and leave them enough to survive.",
+        "effects": { "back_stabber": 2, "lone_wolf": 1, "practicality": 1, "morale": -1 },
+        "feedback": "Your pack is heavier. Theirs is not."
+      },
+      {
+        "id": "leave_be",
+        "label": "Leave them be. You're not getting involved.",
+        "effects": { "lone_wolf": 2 }
+      }
+    ]
+  },
+  {
+    "id": "long_haul_05",
+    "phase": "long_haul",
+    "text": "A child in the group is sick. Your strongest fighter is also injured. You have limited medicine. Who do you prioritize?",
+    "options": [
+      {
+        "id": "child_first",
+        "label": "The child.",
+        "effects": { "medic": 2, "team_player": 1, "morale": 1 }
+      },
+      {
+        "id": "fighter_first",
+        "label": "The fighter — we need them able to fight.",
+        "effects": { "strategist": 2, "fighter": 1, "practicality": 1, "morale": -1 }
+      },
+      {
+        "id": "closest_death",
+        "label": "Whoever is closest to death.",
+        "effects": { "medic": 1, "strategist": 1, "practicality": 1 }
+      }
+    ],
+    "textSolo": "You're sick or injured. You have one dose of medicine left. What do you do?",
+    "optionsSolo": [
+      {
+        "id": "use_now",
+        "label": "Use it now. You need to recover.",
+        "effects": { "medic": 1, "practicality": 1 }
+      },
+      {
+        "id": "save_worst",
+        "label": "Save it for when things get worse.",
+        "effects": { "strategist": 2, "lone_wolf": 1 }
+      },
+      {
+        "id": "trade_if",
+        "label": "Hold onto it. You might need to trade it later.",
+        "effects": { "strategist": 1, "looter": 1 }
+      }
+    ]
+  },
+  {
+    "id": "outbreak_02_b1",
+    "branch": "outbreak_stay_home",
+    "phase": "outbreak",
+    "text": "The night drags on. Do you sleep in shifts, stay up, or catch a few hours while it's quiet?",
+    "options": [
+      {
+        "id": "shifts",
+        "label": "Sleep in shifts so someone's always watching.",
+        "effects": { "strategist": 2, "practicality": 1 }
+      },
+      {
+        "id": "stay_up",
+        "label": "Stay up. You don't trust the barricade to hold.",
+        "effects": { "bunkerer": 2 }
+      },
+      {
+        "id": "sleep",
+        "label": "Catch a few hours. You'll need strength for the morning.",
+        "effects": { "hider": 1, "risk": -1 }
+      }
+    ]
+  },
+  {
+    "id": "outbreak_02_b2",
+    "branch": "outbreak_stay_home",
+    "phase": "outbreak",
+    "text": "By morning you hear engines leaving the city. Do you leave now or wait a bit longer?",
+    "options": [
+      {
+        "id": "leave_now",
+        "label": "Leave now. The roads might be clearer.",
+        "effects": { "runner": 2, "practicality": 1 },
+        "feedback": "You join the exodus. The house is behind you."
+      },
+      {
+        "id": "wait_longer",
+        "label": "Wait a bit longer. Let the first wave go.",
+        "effects": { "bunkerer": 2, "strategist": 1 }
+      }
+    ]
+  },
+  {
+    "id": "outbreak_01_b1",
+    "branch": "outbreak_store_chaos",
+    "phase": "outbreak",
+    "text": "The store is packed. People are grabbing everything. What do you do?",
+    "options": [
+      {
+        "id": "grab_run",
+        "label": "Grab what you can and get out.",
+        "effects": { "looter": 2, "runner": 1, "risk": 1 }
+      },
+      {
+        "id": "hide_back",
+        "label": "Hide in the back and wait for the crowd to thin.",
+        "effects": { "hider": 2, "risk": -1 }
+      },
+      {
+        "id": "water_only",
+        "label": "Focus on water only. One thing, done right.",
+        "effects": { "hoarder": 1, "strategist": 2, "practicality": 1 }
+      }
+    ]
+  },
+  {
+    "id": "outbreak_01_b2",
+    "branch": "outbreak_store_chaos",
+    "phase": "outbreak",
+    "text": "You're near the exit with a few items. Someone blocks the door and demands you share. What do you do?",
+    "options": [
+      {
+        "id": "push_past",
+        "label": "Push past and run.",
+        "effects": { "lone_wolf": 2, "runner": 1, "risk": 2 }
+      },
+      {
+        "id": "share_little",
+        "label": "Share a little so everyone can leave.",
+        "effects": { "team_player": 2, "morale": 1 }
+      },
+      {
+        "id": "slip_out",
+        "label": "Wait for an opening and slip out when they're distracted.",
+        "effects": { "hider": 2, "practicality": 1 }
+      }
+    ]
+  },
+  {
+    "id": "trek_03_b1",
+    "branch": "trek_bunker_night",
+    "phase": "trek",
+    "text": "You're settled by the car for the night. Do you post a watch, sleep, or search the car for supplies?",
+    "options": [
+      {
+        "id": "watch",
+        "label": "Post a watch. Someone stays up.",
+        "effects": { "strategist": 2, "bunkerer": 1 }
+      },
+      {
+        "id": "sleep",
+        "label": "Everyone sleeps. You're exhausted.",
+        "effects": { "risk": 1 }
+      },
+      {
+        "id": "search",
+        "label": "Search the car and the area for anything useful.",
+        "effects": { "looter": 2, "hoarder": 1 }
+      }
+    ]
+  },
+  {
+    "id": "trek_03_b2",
+    "branch": "trek_bunker_night",
+    "phase": "trek",
+    "text": "At first light you hear vehicles in the distance. Do you stay hidden, pack and leave, or signal them?",
+    "options": [
+      {
+        "id": "stay_hidden",
+        "label": "Stay hidden until they pass.",
+        "effects": { "hider": 2, "risk": -1 },
+        "feedback": "The engines fade. You have the road to yourself."
+      },
+      {
+        "id": "pack_leave",
+        "label": "Pack and leave before they get closer.",
+        "effects": { "runner": 2, "practicality": 1 }
+      },
+      {
+        "id": "signal",
+        "label": "Signal them. Could be help.",
+        "effects": { "team_player": 2, "risk": 1 }
+      }
+    ]
+  },
+  {
+    "id": "long_haul_01_b1",
+    "branch": "long_haul_share_ration",
+    "phase": "long_haul",
+    "text": "They eat slowly, grateful. Then they say they have a lead on a safe place but need one more day to rest. What do you do?",
+    "options": [
+      {
+        "id": "one_more_day",
+        "label": "Give them one more day's ration. They'll share the intel when they're able.",
+        "effects": { "team_player": 2, "medic": 1, "morale": 1 }
+      },
+      {
+        "id": "intel_now",
+        "label": "Tell them to share what they know now. Rations after.",
+        "effects": { "strategist": 2, "practicality": 1 }
+      },
+      {
+        "id": "refuse",
+        "label": "Refuse. They can leave and come back with the intel.",
+        "effects": { "lone_wolf": 2, "morale": -1 }
+      }
+    ]
+  },
+  {
+    "id": "long_haul_01_b2",
+    "branch": "long_haul_share_ration",
+    "phase": "long_haul",
+    "text": "They've told you what they know. Your group is divided on whether to trust it. What do you do?",
+    "options": [
+      {
+        "id": "push_go",
+        "label": "Push to go. The lead is worth checking.",
+        "effects": { "strategist": 2 }
+      },
+      {
+        "id": "majority",
+        "label": "Go with the majority.",
+        "effects": { "follower": 2 }
+      },
+      {
+        "id": "stay_out",
+        "label": "Stay out of it. You shared your food; the call isn't yours.",
+        "effects": { "lone_wolf": 1, "follower": 1 }
+      }
+    ]
+  }
+]
