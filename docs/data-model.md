@@ -74,6 +74,8 @@ Each option in `question.options`:
 | `feedback` | string | No | Subtle flavor text shown after the choice. Does not reveal stats; shown briefly before advancing. |
 | `branchId` | string | No | If set, choosing this option starts an alternate path: the engine shows the branch’s questions in order, then rejoins the main story at the next main question. |
 | `addToGroup` | boolean | No | If true, choosing this option means the player now has a group (e.g. let someone in, or shared with a stranger). Used for group/solo story variants. |
+| `matchingRole` | string | No | A Dimension C type id (e.g. `medic`). If the player’s current leading **role** is this type when they choose the option, they get a small consistency bonus (+1 morale, +1 practicality). Use in role-branch questions to reward in-role choices. |
+| `matchingStyle` | string | No | A Dimension A type id (e.g. `runner`). If the player’s current leading **survival style** is this type when they choose the option, they get a small consistency bonus (+1 practicality). Use in style-branch questions to reward in-style choices. |
 
 **Effects object shape**
 
@@ -136,7 +138,15 @@ The player only has a **group** if they chose an option with `addToGroup: true` 
 
 ---
 
-## 9. File layout (recommended)
+## 9. Role and style branches
+
+When the player’s leading **role** (Dimension C) or **survival style** (Dimension A) reaches a minimum point threshold at a **checkpoint** question, the engine can inject a short branch of 1–2 questions that test that role or style.
+
+**Config:** `styleBranchCheckpoints`, `styleBranchMinPoints`, `styleBranches` (per Dimension A type: `questionIds`, `name`); `roleBranchCheckpoints`, `roleBranchMinPoints`, `roleBranches` (per Dimension C type: `questionIds`, `name`). Branch questions have `branch: "role_medic"` or `branch: "style_hoarder"` etc. Options in these branches can use `matchingRole` or `matchingStyle` to grant a **consistency bonus** when the choice matches the player’s leading type (+1 morale, +1 practicality for role; +1 practicality for style).
+
+---
+
+## 10. File layout (recommended)
 
 - **`data/questions.json`** — Array of all question objects (main and branch). Main questions have `phase` and no `branch`; branch questions have `branch` and are listed in `config.branches[].questionIds`.
 - **`data/config.json`** — Phases, longevity bands, initial stats, **branches** (questionIds, rejoin, name).
