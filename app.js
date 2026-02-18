@@ -28,6 +28,8 @@
     questionIndexInPhase: 0,
     branchQueue: [],
     hasGroup: false,
+    roleBranchDone: false,
+    styleBranchDone: false,
     personality: {},
     morale: 50,
     risk: 0,
@@ -83,6 +85,28 @@
     return questions.find(q => q.id === id) || null;
   }
 
+  function getLeadingInDimension(dimensionKey) {
+    const types = (config.personalityDimensions && config.personalityDimensions[dimensionKey]) || [];
+    let best = null;
+    let bestScore = -1;
+    types.forEach(t => {
+      const s = state.personality[t] || 0;
+      if (s > bestScore) {
+        bestScore = s;
+        best = t;
+      }
+    });
+    return best ? { type: best, points: state.personality[best] || 0 } : null;
+  }
+
+  function getLeadingRole() {
+    return getLeadingInDimension('C');
+  }
+
+  function getLeadingStyle() {
+    return getLeadingInDimension('A');
+  }
+
   function getCurrentQuestion() {
     const phaseId = state.phaseOrder[state.currentPhaseIndex];
     if (!phaseId) return null;
@@ -99,11 +123,21 @@
   }
 
   function getCurrentPhaseInfo() {
-    if (state.branchQueue.length > 0 && config.branches) {
+    if (state.branchQueue.length > 0) {
       const firstId = state.branchQueue[0];
       const q = getQuestionById(firstId);
       const branchId = q && q.branch;
-      const branch = branchId && config.branches[branchId];
+      if (branchId && branchId.startsWith('role_')) {
+        const key = branchId.replace('role_', '');
+        const rb = config.roleBranches && config.roleBranches[key];
+        if (rb && rb.name) return { id: branchId, name: rb.name };
+      }
+      if (branchId && branchId.startsWith('style_')) {
+        const key = branchId.replace('style_', '');
+        const sb = config.styleBranches && config.styleBranches[key];
+        if (sb && sb.name) return { id: branchId, name: sb.name };
+      }
+      const branch = branchId && config.branches && config.branches[branchId];
       if (branch && branch.name) return { id: branchId, name: branch.name };
     }
     const phaseId = state.phaseOrder[state.currentPhaseIndex];
@@ -171,7 +205,41 @@
     };
   }
 
+  function tryInjectRoleOrStyleBranch() {
+    if (state.branchQueue.length > 0) return;
+    const mainQ = getCurrentQuestion();
+    if (!mainQ || !mainQ.id) return;
+    const checkpoints = config.styleBranchCheckpoints || [];
+    if (checkpoints.includes(mainQ.id) && !state.styleBranchDone) {
+      const leading = getLeadingStyle();
+      const minPts = config.styleBranchMinPoints ?? 4;
+      if (leading && leading.points >= minPts) {
+        const branches = config.styleBranches || {};
+        const b = branches[leading.type];
+        if (b && b.questionIds && b.questionIds.length) {
+          state.styleBranchDone = true;
+          state.branchQueue = b.questionIds.slice();
+          return;
+        }
+      }
+    }
+    const roleCheckpoints = config.roleBranchCheckpoints || [];
+    if (roleCheckpoints.includes(mainQ.id) && !state.roleBranchDone) {
+      const leading = getLeadingRole();
+      const minPts = config.roleBranchMinPoints ?? 4;
+      if (leading && leading.points >= minPts) {
+        const branches = config.roleBranches || {};
+        const b = branches[leading.type];
+        if (b && b.questionIds && b.questionIds.length) {
+          state.roleBranchDone = true;
+          state.branchQueue = b.questionIds.slice();
+        }
+      }
+    }
+  }
+
   function renderQuestion() {
+    tryInjectRoleOrStyleBranch();
     const q = getResolvedCurrentQuestion();
     if (!q) {
       showResults();
@@ -199,6 +267,14 @@
         const currentQ = getResolvedCurrentQuestion();
         applyEffects(opt.effects);
         if (opt.addToGroup) state.hasGroup = true;
+        const leadingRole = getLeadingRole();
+        const leadingStyle = getLeadingStyle();
+        if (opt.matchingRole && leadingRole && leadingRole.type === opt.matchingRole) {
+          applyEffects({ morale: 1, practicality: 1 });
+        }
+        if (opt.matchingStyle && leadingStyle && leadingStyle.type === opt.matchingStyle) {
+          applyEffects({ practicality: 1 });
+        }
         function step() {
           if (currentQ.branch) {
             state.branchQueue.shift();
@@ -276,6 +352,8 @@
     state.questionIndexInPhase = 0;
     state.branchQueue = [];
     state.hasGroup = false;
+    state.roleBranchDone = false;
+    state.styleBranchDone = false;
     state.morale = initial.morale ?? 50;
     state.risk = initial.risk ?? 0;
     state.practicality = initial.practicality ?? 50;

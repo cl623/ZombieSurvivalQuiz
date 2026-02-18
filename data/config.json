@@ -48,5 +48,21 @@
       "rejoin": "next",
       "name": "After sharing"
     }
+  },
+  "roleBranchCheckpoints": [ "long_haul_01" ],
+  "roleBranchMinPoints": 4,
+  "roleBranches": {
+    "medic": { "questionIds": [ "role_medic_1", "role_medic_2" ], "name": "Your role: Medic" },
+    "fighter": { "questionIds": [ "role_fighter_1", "role_fighter_2" ], "name": "Your role: Fighter" },
+    "looter": { "questionIds": [ "role_looter_1", "role_looter_2" ], "name": "Your role: Looter" },
+    "strategist": { "questionIds": [ "role_strategist_1", "role_strategist_2" ], "name": "Your role: Strategist" }
+  },
+  "styleBranchCheckpoints": [ "trek_02" ],
+  "styleBranchMinPoints": 4,
+  "styleBranches": {
+    "hoarder": { "questionIds": [ "style_hoarder_1" ], "name": "Survival style: Hoarder" },
+    "runner": { "questionIds": [ "style_runner_1" ], "name": "Survival style: Runner" },
+    "bunkerer": { "questionIds": [ "style_bunkerer_1" ], "name": "Survival style: Bunkerer" },
+    "hider": { "questionIds": [ "style_hider_1" ], "name": "Survival style: Hider" }
   }
 }

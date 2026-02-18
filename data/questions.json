@@ -585,5 +585,265 @@
         "effects": { "lone_wolf": 1, "follower": 1 }
       }
     ]
+  },
+  {
+    "id": "role_medic_1",
+    "branch": "role_medic",
+    "phase": "long_haul",
+    "text": "You find someone with a deep wound. You have limited supplies. What do you do?",
+    "options": [
+      {
+        "id": "stabilize",
+        "label": "Stabilize the wound properly: clean, close, dress. Use what you need.",
+        "effects": { "medic": 2, "practicality": 1, "morale": 1 },
+        "matchingRole": "medic"
+      },
+      {
+        "id": "stop_bleeding",
+        "label": "Just stop the bleeding and move on.",
+        "effects": { "medic": 1 }
+      },
+      {
+        "id": "leave_them",
+        "label": "Leave them. You can't afford to use supplies.",
+        "effects": { "lone_wolf": 1, "morale": -1 }
+      }
+    ]
+  },
+  {
+    "id": "role_medic_2",
+    "branch": "role_medic",
+    "phase": "long_haul",
+    "text": "Two people need medicine; you have one dose. One is a child, one is the only person who can operate the radio. What do you do?",
+    "options": [
+      {
+        "id": "child",
+        "label": "The child. You're not choosing who's more useful.",
+        "effects": { "medic": 2, "team_player": 1, "morale": 1 },
+        "matchingRole": "medic"
+      },
+      {
+        "id": "radio",
+        "label": "The radio operator. We need that link to others.",
+        "effects": { "strategist": 2, "practicality": 1 }
+      }
+    ]
+  },
+  {
+    "id": "role_fighter_1",
+    "branch": "role_fighter",
+    "phase": "long_haul",
+    "text": "Two infected are blocking the only path. You have one clear shot before they notice you. What do you do?",
+    "options": [
+      {
+        "id": "take_both",
+        "label": "Take the shot, then close in and finish the second before it calls more.",
+        "effects": { "fighter": 2, "risk": 1, "practicality": 1 },
+        "matchingRole": "fighter"
+      },
+      {
+        "id": "one_then_run",
+        "label": "Drop one, then run while the other is distracted.",
+        "effects": { "runner": 2, "fighter": 1 }
+      },
+      {
+        "id": "go_around",
+        "label": "Find another route. No fight, no noise.",
+        "effects": { "hider": 2, "risk": -1 }
+      }
+    ]
+  },
+  {
+    "id": "role_fighter_2",
+    "branch": "role_fighter",
+    "phase": "long_haul",
+    "text": "Someone is pinned. You can save them but you'll have to get close. What do you do?",
+    "options": [
+      {
+        "id": "go_in",
+        "label": "Go in. Clear the threat and pull them out.",
+        "effects": { "fighter": 2, "team_player": 1, "risk": 1 },
+        "matchingRole": "fighter",
+        "feedback": "You get them out. It cost you a round and some nerve."
+      },
+      {
+        "id": "draw_away",
+        "label": "Draw the threat away first, then they can run.",
+        "effects": { "fighter": 1, "strategist": 1 }
+      }
+    ]
+  },
+  {
+    "id": "role_looter_1",
+    "branch": "role_looter",
+    "phase": "long_haul",
+    "text": "You spot a building that might have supplies. It's also a known nest. What do you do?",
+    "options": [
+      {
+        "id": "careful_sweep",
+        "label": "Go in quiet, sweep room by room, take only what you can carry.",
+        "effects": { "looter": 2, "strategist": 1, "practicality": 1 },
+        "matchingRole": "looter"
+      },
+      {
+        "id": "grab_and_go",
+        "label": "Fast in, grab the first useful things, out.",
+        "effects": { "looter": 1, "runner": 1, "risk": 1 }
+      },
+      {
+        "id": "skip_it",
+        "label": "Skip it. Not worth the risk.",
+        "effects": { "runner": 2, "risk": -1 }
+      }
+    ]
+  },
+  {
+    "id": "role_looter_2",
+    "branch": "role_looter",
+    "phase": "long_haul",
+    "text": "Your group is low on ammo. You find a cache but it's booby-trapped. What do you do?",
+    "options": [
+      {
+        "id": "disarm_take",
+        "label": "Disarm it carefully and take the cache.",
+        "effects": { "looter": 2, "strategist": 1, "practicality": 1 },
+        "matchingRole": "looter"
+      },
+      {
+        "id": "mark_leave",
+        "label": "Mark the spot and leave it. Too risky.",
+        "effects": { "strategist": 2 }
+      }
+    ]
+  },
+  {
+    "id": "role_strategist_1",
+    "branch": "role_strategist",
+    "phase": "long_haul",
+    "text": "You have one day before you have to move. How do you use it?",
+    "options": [
+      {
+        "id": "plan_route",
+        "label": "Plan the route, check gear, assign roles if there's a group.",
+        "effects": { "strategist": 2, "practicality": 1 },
+        "matchingRole": "strategist"
+      },
+      {
+        "id": "rest",
+        "label": "Rest. Everyone needs to be sharp.",
+        "effects": { "strategist": 1 }
+      },
+      {
+        "id": "scout",
+        "label": "Scout ahead. Intel beats plans.",
+        "effects": { "looter": 1, "runner": 1 }
+      }
+    ]
+  },
+  {
+    "id": "role_strategist_2",
+    "branch": "role_strategist",
+    "phase": "long_haul",
+    "text": "The group wants to push on. You see a storm coming and a defensible spot nearby. What do you do?",
+    "options": [
+      {
+        "id": "hold_position",
+        "label": "Argue to hold position until the storm passes. The spot is defensible.",
+        "effects": { "strategist": 2, "practicality": 1 },
+        "matchingRole": "strategist",
+        "feedback": "The storm hits. You're under cover. The call paid off."
+      },
+      {
+        "id": "go_with",
+        "label": "Go with the group. Unity matters.",
+        "effects": { "follower": 2 }
+      }
+    ]
+  },
+  {
+    "id": "style_hoarder_1",
+    "branch": "style_hoarder",
+    "phase": "trek",
+    "text": "You're at a crossroads. One path leads to a town (more supplies, more risk). The other leads to open road (lighter, faster). What do you do?",
+    "options": [
+      {
+        "id": "town",
+        "label": "The town. We need to stock up while we can.",
+        "effects": { "hoarder": 2, "looter": 1 },
+        "matchingStyle": "hoarder"
+      },
+      {
+        "id": "road",
+        "label": "The open road. Travel light, move fast.",
+        "effects": { "runner": 2 }
+      }
+    ]
+  },
+  {
+    "id": "style_runner_1",
+    "branch": "style_runner",
+    "phase": "trek",
+    "text": "You hear engines. A convoy is passing. Do you signal them, hide, or try to catch up?",
+    "options": [
+      {
+        "id": "catch_up",
+        "label": "Try to catch up. That's a way out.",
+        "effects": { "runner": 2, "risk": 1 },
+        "matchingStyle": "runner"
+      },
+      {
+        "id": "hide",
+        "label": "Stay hidden. No telling who's in those vehicles.",
+        "effects": { "hider": 2 }
+      },
+      {
+        "id": "signal",
+        "label": "Signal them. Could be help.",
+        "effects": { "team_player": 1, "risk": 1 }
+      }
+    ]
+  },
+  {
+    "id": "style_bunkerer_1",
+    "branch": "style_bunkerer",
+    "phase": "trek",
+    "text": "You've found a building with a clear view and one entrance. The group is split: stay and fortify, or keep moving. What do you do?",
+    "options": [
+      {
+        "id": "fortify",
+        "label": "Stay and fortify. We can hold here.",
+        "effects": { "bunkerer": 2, "practicality": 1 },
+        "matchingStyle": "bunkerer"
+      },
+      {
+        "id": "move",
+        "label": "Keep moving. Staying put is how you get surrounded.",
+        "effects": { "runner": 2 }
+      }
+    ]
+  },
+  {
+    "id": "style_hider_1",
+    "branch": "style_hider",
+    "phase": "trek",
+    "text": "Something is between you and your destination. You can fight through, wait for dark, or take a long detour. What do you do?",
+    "options": [
+      {
+        "id": "wait_dark",
+        "label": "Wait for dark and slip past.",
+        "effects": { "hider": 2, "risk": -1 },
+        "matchingStyle": "hider"
+      },
+      {
+        "id": "fight",
+        "label": "Fight through. Get it over with.",
+        "effects": { "fighter": 2, "risk": 2 }
+      },
+      {
+        "id": "detour",
+        "label": "Take the long way. Slower but safer.",
+        "effects": { "runner": 1, "strategist": 1 }
+      }
+    ]
   }
 ]
